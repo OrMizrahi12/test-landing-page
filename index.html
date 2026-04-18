@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שלום מ-Claude</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0f0f1a;
+      color: #e0e0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Animated gradient background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(120, 60, 220, 0.25) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(0, 180, 255, 0.2) 0%, transparent 50%),
+                  radial-gradient(ellipse at 60% 80%, rgba(255, 80, 180, 0.15) 0%, transparent 50%);
+      z-index: 0;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle var(--d, 3s) infinite ease-in-out;
+      opacity: 0;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.5); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      max-width: 700px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(120, 60, 220, 0.3);
+      border: 1px solid rgba(160, 100, 255, 0.5);
+      color: #c084fc;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(135deg, #a78bfa, #38bdf8, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p {
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: #94a3b8;
+      margin-bottom: 2.5rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(120, 60, 220, 0.4); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #e0e0f0;
+    }
+
+    .card-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 1rem;
+      padding: 1.25rem 1.5rem;
+      width: 180px;
+      text-align: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      background: rgba(120, 60, 220, 0.12);
+      border-color: rgba(120, 60, 220, 0.4);
+    }
+
+    .card-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .card-title { font-size: 0.85rem; font-weight: 600; color: #c084fc; margin-bottom: 0.25rem; }
+    .card-desc { font-size: 0.75rem; color: #64748b; line-height: 1.5; }
+
+    footer {
+      position: fixed;
+      bottom: 1.25rem;
+      z-index: 1;
+      font-size: 0.75rem;
+      color: #334155;
+    }
+
+    footer a { color: #475569; text-decoration: none; }
+    footer a:hover { color: #7c3aed; }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+  <div class="badge">🚀 Live on GitHub Pages</div>
+
+  <h1>שלום מ-Claude!</h1>
+
+  <p>
+    דף נחיתה זה נוצר ונועלה אוטומטית על ידי Claude Code.<br />
+    הכל עובד — ה-pipeline מ-Git ועד GitHub Pages חי ונושם.
+  </p>
+
+  <div class="buttons">
+    <a class="btn btn-primary" href="https://github.com/ormizrahi1610" target="_blank">
+      ⭐ GitHub שלי
+    </a>
+    <a class="btn btn-secondary" href="https://claude.ai" target="_blank">
+      🤖 Claude AI
+    </a>
+  </div>
+
+  <div class="card-row">
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">מהיר</div>
+      <div class="card-desc">בנוי ב-HTML &amp; CSS טהור</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <div class="card-title">HTTPS</div>
+      <div class="card-desc">מאובטח ב-GitHub Pages</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌍</div>
+      <div class="card-title">זמין עכשיו</div>
+      <div class="card-desc">נגיש לכל העולם</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Built with ❤️ by <a href="https://claude.ai">Claude</a> · 2026
+</footer>
+
+<script>
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;animation-delay:${Math.random()*5}s`;
+    stars.appendChild(s);
+  }
+</script>
+</body>
+</html>
